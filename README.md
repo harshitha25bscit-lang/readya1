@@ -172,3 +172,14 @@ flowchart TD
    ```
 
 > **Environment Note:** Flutter CLI is not pre-installed on this build machine, so the compiled `readya-release.apk` must be generated after installing Flutter SDK locally (or via CI/CD). Currently `android/app/build.gradle.kts` uses debug signing for `release` builds; configure a production keystore before publishing to the Play Store.
+
+## Technologies & Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Mobile Framework | Flutter (Dart SDK `^3.14.4`) |
+| UI Design System | Material 3 (`material_ui: ^1.1.0`, `cupertino_icons: ^1.0.8`) |
+| Android Build | Gradle Kotlin DSL (`build.gradle.kts`), Java/Kotlin JVM 17 |
+| Web Preview | React 18, TypeScript, Vite 6, Tailwind CSS, Recharts, Lucide Icons |
+| Persistence & Offline | `dart:io` JSON local DB + bundled offline preparedness packs |
+| Networking | `dart:io` `HttpClient` wrapped with HTTPS-only `SecureApiClient` |
