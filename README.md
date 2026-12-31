@@ -15,3 +15,8 @@ Ready. Set. Go. Empowering households with structured disaster readiness.
 - Primary Blue: `#1565C0`
 - Crisp White: `#FFFFFF`
 - Accent Orange: `#F97316`
+
+## Responsive Breakpoints
+- Mobile: `< 600px`
+- Tablet: `600px - 1024px`
+- Desktop: `>= 1024px`
