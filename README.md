@@ -35,3 +35,6 @@ Displays the READYA logo, tagline, and routes based on auth state.
 
 ### Password Policy
 Minimum 8 characters, at least 1 uppercase letter, and 1 number.
+
+## User Profile
+Displays signed-in user details, alert preferences, and Sign Out.
