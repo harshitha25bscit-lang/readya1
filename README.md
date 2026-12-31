@@ -23,3 +23,6 @@ Ready. Set. Go. Empowering households with structured disaster readiness.
 
 ### Navigation Shell
 Uses `NavigationBar` on mobile and `NavigationRail` on tablet/desktop.
+
+## Splash Screen
+Displays the READYA logo, tagline, and routes based on auth state.
