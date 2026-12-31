@@ -200,3 +200,10 @@ npm install
 npm run build
 npx vite preview --port 8080 --host
 ```
+
+### Run the Flutter App
+```powershell
+cd Common-Template\Source-Code
+flutter pub get
+flutter run
+```
