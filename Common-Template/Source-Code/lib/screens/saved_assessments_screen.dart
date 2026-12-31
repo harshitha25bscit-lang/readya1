@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/assessment_storage_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/search_filter_bar.dart';
+import 'assessment_screen.dart';
 import 'checklist_screen.dart';
 
 class SavedAssessmentsScreen extends StatefulWidget {
@@ -116,6 +117,24 @@ class _SavedAssessmentsScreenState extends State<SavedAssessmentsScreen> {
                               trailing: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
+                                  IconButton(
+                                    tooltip: 'Edit',
+                                    icon: const Icon(
+                                      Icons.edit_outlined,
+                                      color: AppColors.primaryBlue,
+                                    ),
+                                    onPressed: () async {
+                                      await Navigator.of(context).push(
+                                        MaterialPageRoute<void>(
+                                          builder: (_) => AssessmentScreen(
+                                            category: item.category,
+                                            existing: item,
+                                          ),
+                                        ),
+                                      );
+                                      if (mounted) setState(() {});
+                                    },
+                                  ),
                                   IconButton(
                                     tooltip: 'Action Plan',
                                     icon: const Icon(
