@@ -44,3 +44,6 @@ Supports Flood, Earthquake, Fire, Cyclone, Medical, and Power Outage.
 
 ## Preparedness Assessment
 Weighted question bank tailored to each disaster category.
+
+### Readiness Scoring
+Calculates percentage score and classifies High, Moderate, or Needs Attention.
