@@ -58,3 +58,7 @@ Below are the implemented features across the READYA application:
 ### Branding, Theme & Splash Screen
 - **Professional Material 3 Theme** (`lib/theme/app_theme.dart`): Primary Blue (`#1565C0`), Crisp White (`#FFFFFF` / `#F8FAFC`), and Accent Orange (`#F97316`) with semantic typography, spacing, and radii tokens.
 - **Splash Screen** (`lib/screens/splash_screen.dart`): Displays the READYA logo, tagline, and progress indicator, routing authenticated users to `AppShell` and signed-out users to `AuthScreen`.
+
+### Responsive Layouts & Adaptive Navigation
+- **Breakpoints** (`lib/theme/responsive.dart`): Mobile `< 600px`, Tablet `600px-1024px`, Desktop `>= 1024px` with `ResponsiveBuilder` and adaptive `gridColumns`.
+- **Adaptive App Shell** (`lib/screens/app_shell.dart`): Switches automatically between a bottom `NavigationBar` on mobile and a collapsible/extended `NavigationRail` on tablet and desktop.
