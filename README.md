@@ -32,3 +32,6 @@ Displays the READYA logo, tagline, and routes based on auth state.
 - Email/password login
 - Password recovery
 - Sign out
+
+### Password Policy
+Minimum 8 characters, at least 1 uppercase letter, and 1 number.
