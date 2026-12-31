@@ -69,3 +69,7 @@ Below are the implemented features across the READYA application:
 
 ### User Profile & Preferences
 - **Profile Screen** (`lib/screens/profile_screen.dart`): Shows the signed-in user's name and email, an **Emergency Alerts** toggle, an **Offline Preparedness Mode** toggle wired to `OfflineCacheService`, app version info, and a **Sign Out** action.
+
+### Disaster Category Selection
+- **Category Model** (`lib/models/disaster_category.dart`): Defines 6 disaster types — **Flood**, **Earthquake**, **Fire**, **Cyclone**, **Medical**, and **Power Outage**.
+- **Responsive Grid** (`lib/widgets/disaster_category_grid.dart`): Renders adaptive Blue/White/Orange selectable cards with clear icons and descriptions.
