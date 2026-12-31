@@ -1,16 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class AppColors {
-  static const Color forestGreen = Color(0xFF2E6F40);
-  static const Color leafGreen = Color(0xFF4C9A5A);
-  static const Color sageMint = Color(0xFFE3F0E6);
-  static const Color warmCream = Color(0xFFF7F8F4);
-  static const Color pureWhite = Color(0xFFFFFFFF);
-  static const Color earthBark = Color(0xFF233026);
-  static const Color mutedMoss = Color(0xFF5C6B5F);
-  static const Color softStone = Color(0xFFD8E0D6);
-  static const Color warmAmber = Color(0xFFD99A2B);
-  static const Color clayError = Color(0xFFB84A39);
+  static const Color primaryBlue = Color(0xFF1565C0);
+  static const Color skyBlue = Color(0xFF1E88E5);
+  static const Color softBlue = Color(0xFFE3F2FD);
+  static const Color accentOrange = Color(0xFFF97316);
+  static const Color crispWhite = Color(0xFFFFFFFF);
+  static const Color offWhite = Color(0xFFF8FAFC);
+  static const Color slateInk = Color(0xFF0F172A);
+  static const Color mutedSlate = Color(0xFF475569);
+  static const Color softBorder = Color(0xFFE2E8F0);
+  static const Color errorRed = Color(0xFFDC2626);
+
+  // Legacy aliases kept for backwards compatibility across existing screens.
+  static const Color forestGreen = primaryBlue;
+  static const Color leafGreen = skyBlue;
+  static const Color sageMint = softBlue;
+  static const Color warmCream = offWhite;
+  static const Color pureWhite = crispWhite;
+  static const Color earthBark = slateInk;
+  static const Color mutedMoss = mutedSlate;
+  static const Color softStone = softBorder;
+  static const Color warmAmber = accentOrange;
+  static const Color clayError = errorRed;
 }
 
 abstract final class AppSpacing {
