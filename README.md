@@ -88,3 +88,6 @@ Below are the implemented features across the READYA application:
 ### Missing Safety Action Identification
 - Every unanswered or `Not Yet` item is captured in `AssessmentResult.missingActions`.
 - Highlighted immediately below the score card in an Accent Orange warning card.
+
+### Personalized Prioritized Checklist
+- **Checklist Screen** (`lib/screens/checklist_screen.dart`): Sorts missing safety actions by weight descending and labels each as **HIGH**, **MEDIUM**, or **STANDARD** priority with interactive completion checkboxes.
