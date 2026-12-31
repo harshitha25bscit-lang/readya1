@@ -116,3 +116,6 @@ Copy `app-release.apk` to `Common-Template/apk/readya-release.apk`.
 - `Common-Template/Source-Code/lib/widgets/`: Reusable UI
 
 - `Common-Template/Source-Code/lib/utils/`: Validators and helpers
+
+## Code Quality
+Modular single-purpose files with Dartdoc comments on core services.
