@@ -104,3 +104,7 @@ Below are the implemented features across the READYA application:
 
 ### Emergency Contact Information
 - **Contacts Screen** (`lib/screens/emergency_contacts_screen.dart`): Displays official helplines (**112** National Emergency, **101** Fire & Rescue, **108** Ambulance, **1078** Disaster Helpline) and allows adding/deleting validated personal & family contacts.
+
+### Notification & Alert System
+- **Notification Service** (`lib/services/notification_service.dart`): Tracks in-app alerts with `info`, `warning`, and `critical` severity, unread count, mark-as-read, and dismissal.
+- **Alerts Screen** (`lib/screens/notifications_screen.dart`): Color-coded alert feed with **Mark all read** support.
