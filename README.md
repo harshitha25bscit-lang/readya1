@@ -25,3 +25,16 @@
 - **Display / Launcher Name:** `READYA`
 - **Tagline:** *Ready. Set. Go.*
 - **Brand Palette:** Primary Blue (`#1565C0`), Crisp White (`#FFFFFF` / `#F8FAFC`), Accent Orange (`#F97316`)
+
+## 2. Application ID
+
+The actual identifiers configured in this repository are:
+
+| Configuration Field | Value | Source File |
+| :--- | :--- | :--- |
+| **Android `applicationId`** | `com.dogparksnear.app` | `Common-Template/Source-Code/android/app/build.gradle.kts` |
+| **Android `namespace`** | `com.dogparksnear.app` | `Common-Template/Source-Code/android/app/build.gradle.kts` |
+| **Android Launcher Label** | `READYA` | `Common-Template/Source-Code/android/app/src/main/AndroidManifest.xml` |
+| **Flutter Package Name** | `dogparksnear` | `Common-Template/Source-Code/pubspec.yaml` |
+| **App Version** | `1.0.0+1` | `Common-Template/Source-Code/pubspec.yaml` |
+| **Web Preview Package** | `safora-safety-management` | `Common-Template/package.json` |
