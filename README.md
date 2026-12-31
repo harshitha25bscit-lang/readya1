@@ -101,3 +101,6 @@ Below are the implemented features across the READYA application:
 
 ### Disaster-Specific Safety Guidelines (DOs & DON'Ts)
 - **Guidelines Screen** (`lib/screens/safety_guidelines_screen.dart`): Filterable chip bar for switching between disaster categories and viewing clear **DOs** and **DON'Ts** lists.
+
+### Emergency Contact Information
+- **Contacts Screen** (`lib/screens/emergency_contacts_screen.dart`): Displays official helplines (**112** National Emergency, **101** Fire & Rescue, **108** Ambulance, **1078** Disaster Helpline) and allows adding/deleting validated personal & family contacts.
