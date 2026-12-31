@@ -3,6 +3,7 @@ import 'assessment_storage_service.dart';
 import 'local_database_service.dart';
 import 'notification_service.dart';
 
+/// Coordinates syncing local assessments and alerts with the HTTPS backend.
 class SyncService {
   SyncService({
     required SecureApiClient apiClient,

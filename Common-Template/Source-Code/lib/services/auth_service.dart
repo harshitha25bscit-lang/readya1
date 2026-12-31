@@ -32,6 +32,7 @@ class _StoredAccount {
   String passwordHash;
 }
 
+/// Manages user registration, sign-in, sign-out, and password recovery.
 class AuthService {
   AuthService._();
   static final AuthService instance = AuthService._();
