@@ -20,3 +20,6 @@ Ready. Set. Go. Empowering households with structured disaster readiness.
 - Mobile: `< 600px`
 - Tablet: `600px - 1024px`
 - Desktop: `>= 1024px`
+
+### Navigation Shell
+Uses `NavigationBar` on mobile and `NavigationRail` on tablet/desktop.
