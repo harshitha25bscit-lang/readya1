@@ -119,3 +119,6 @@ Copy `app-release.apk` to `Common-Template/apk/readya-release.apk`.
 
 ## Code Quality
 Modular single-purpose files with Dartdoc comments on core services.
+
+## State Management
+Lightweight `StatefulWidget` and singleton service architecture.
