@@ -158,3 +158,15 @@ flowchart TD
     J --> N["SyncService -> SecureApiClient (HTTPS)"]
     N -. Offline Fallback .-> O["LocalDatabaseService (readya_local_db.json)"]
 ```
+
+### Android Release APK Build Process
+1. Ensure the **Flutter SDK** and **Android SDK / JDK 17** are installed (`flutter doctor`).
+2. Navigate to `Common-Template/Source-Code`.
+3. Fetch packages: `flutter pub get`
+4. Run static checks: `flutter analyze`
+5. Run tests: `flutter test`
+6. Build release APK: `flutter build apk --release`
+7. Copy artifact to project APK directory:
+   ```powershell
+   Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\apk\readya-release.apk
+   ```
