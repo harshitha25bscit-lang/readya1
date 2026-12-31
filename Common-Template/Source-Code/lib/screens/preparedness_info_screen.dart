@@ -215,8 +215,8 @@ class PreparednessInfoScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                )
-                .toList(),
+                ),
+            ],
           ),
         ),
       ),

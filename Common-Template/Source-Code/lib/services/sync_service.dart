@@ -6,8 +6,8 @@ import 'notification_service.dart';
 /// Coordinates syncing local assessments and alerts with the HTTPS backend.
 class SyncService {
   SyncService({
-    required SecureApiClient apiClient,
-  }) : _apiClient = apiClient;
+    required this._apiClient,
+  });
 
   final SecureApiClient _apiClient;
 
