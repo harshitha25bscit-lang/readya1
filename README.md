@@ -77,3 +77,6 @@ Bundled quick-reference steps and essential items available offline.
 
 ## Local Storage
 JSON-backed `LocalDatabaseService` for persistent offline data.
+
+## Input Validation
+Shared validators for required fields, emails, passwords, and phone numbers.
