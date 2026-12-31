@@ -125,3 +125,6 @@ Lightweight `StatefulWidget` and singleton service architecture.
 
 ## Security
 Salted password hashing and strict HTTPS enforcement.
+
+## Accessibility
+High-contrast Blue/White/Orange palette and clear typography.
