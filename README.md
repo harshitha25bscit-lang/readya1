@@ -134,3 +134,8 @@ Run `flutter test` inside `Common-Template/Source-Code`.
 
 ## Static Analysis
 Run `flutter analyze` to verify zero lints or warnings.
+
+## Contributing
+1. Fork the repo
+2. Create a feature branch
+3. Commit & open a PR
