@@ -2,15 +2,21 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/disaster_category.dart';
 import '../models/preparedness_assessment.dart';
+import '../services/assessment_storage_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/feedback_helpers.dart';
+import 'checklist_screen.dart';
+import 'preparedness_info_screen.dart';
 
 class AssessmentScreen extends StatefulWidget {
   const AssessmentScreen({
     super.key,
     required this.category,
+    this.existing,
   });
 
   final DisasterCategory category;
+  final SavedAssessment? existing;
 
   @override
   State<AssessmentScreen> createState() => _AssessmentScreenState();
@@ -19,13 +25,33 @@ class AssessmentScreen extends StatefulWidget {
 class _AssessmentScreenState extends State<AssessmentScreen> {
   final Map<String, bool> _answers = {};
   AssessmentResult? _result;
+  SavedAssessment? _savedEntry;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.existing;
+    if (existing != null) {
+      _answers.addAll(existing.answers);
+      _result = existing.result;
+      _savedEntry = existing;
+    }
+  }
 
   void _submit() {
-    final result = PreparednessAssessmentBank.calculateScore(
-      category: widget.category,
-      answers: _answers,
+    final storage = AssessmentStorageService.instance;
+    final entry = _savedEntry == null
+        ? storage.save(category: widget.category, answers: _answers)
+        : (storage.update(id: _savedEntry!.id, answers: _answers) ??
+            storage.save(category: widget.category, answers: _answers));
+    setState(() {
+      _savedEntry = entry;
+      _result = entry.result;
+    });
+    AppFeedback.showSuccess(
+      context,
+      'Saved ${widget.category.title} readiness score: ${entry.result.scorePercent}%',
     );
-    setState(() => _result = result);
   }
 
   @override
@@ -88,6 +114,49 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                               Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: AppColors.softBlue,
                                   ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          children: [
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.crispWhite,
+                                side: const BorderSide(
+                                  color: AppColors.crispWhite,
+                                ),
+                              ),
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) =>
+                                        ChecklistScreen(result: _result!),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.checklist_rounded),
+                              label: const Text('Action Plan'),
+                            ),
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.crispWhite,
+                                side: const BorderSide(
+                                  color: AppColors.crispWhite,
+                                ),
+                              ),
+                              onPressed: () {
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => PreparednessInfoScreen(
+                                      category: widget.category,
+                                    ),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.menu_book_outlined),
+                              label: const Text('Safety Guide'),
+                            ),
+                          ],
                         ),
                       ],
                     ),
