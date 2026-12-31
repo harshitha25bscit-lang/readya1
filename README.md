@@ -65,3 +65,6 @@ Interactive DOs and DON'Ts filterable by disaster category.
 
 ## Emergency Contacts
 Includes official helplines (112, 101, 108, 1078) and personal contacts.
+
+## Notification System
+In-app safety alerts with severity levels and mark-as-read support.
