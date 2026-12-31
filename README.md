@@ -95,3 +95,6 @@ Below are the implemented features across the READYA application:
 ### Save, Edit, Delete & Assessment History
 - **Storage Service** (`lib/services/assessment_storage_service.dart`): Full CRUD lifecycle (`save`, `update`, `delete`, `getAll`) for `SavedAssessment` entries.
 - **History Screen** (`lib/screens/saved_assessments_screen.dart`): Lists saved assessments with **Edit** (prefills `AssessmentScreen`), **Action Plan**, and **Delete** (with confirmation dialog) actions.
+
+### Emergency Preparedness Information
+- **Info Screen** (`lib/screens/preparedness_info_screen.dart`): Structured **Before**, **During**, and **After** guidance per disaster category, plus an **Offline Quick-Reference Pack** card when offline mode is enabled.
