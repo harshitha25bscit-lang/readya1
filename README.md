@@ -128,3 +128,6 @@ Salted password hashing and strict HTTPS enforcement.
 
 ## Accessibility
 High-contrast Blue/White/Orange palette and clear typography.
+
+## Testing
+Run `flutter test` inside `Common-Template/Source-Code`.
