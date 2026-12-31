@@ -84,3 +84,7 @@ Below are the implemented features across the READYA application:
   - **High Readiness** (`>= 80%`)
   - **Moderate Readiness** (`50%-79%`)
   - **Needs Attention** (`< 50%`)
+
+### Missing Safety Action Identification
+- Every unanswered or `Not Yet` item is captured in `AssessmentResult.missingActions`.
+- Highlighted immediately below the score card in an Accent Orange warning card.
