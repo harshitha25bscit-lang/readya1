@@ -44,3 +44,9 @@ The actual identifiers configured in this repository are:
 ## Project Overview & Objectives
 
 READYA helps individuals, households, and organizations measure how prepared they are for common disasters and turn gaps into concrete, prioritized action items—even when internet connectivity is unavailable.
+
+### Objectives
+- **Structured Readiness Checks:** Replace guesswork with weighted, category-specific preparedness assessments.
+- **Actionable Insights:** Automatically score readiness and surface missing safety actions sorted by priority.
+- **Offline Resilience:** Keep critical emergency guides, checklists, and helplines accessible without a network.
+- **Responsive Cross-Platform UX:** Provide an intuitive Blue, White, and Orange Material 3 experience on phones, tablets, and desktops.
