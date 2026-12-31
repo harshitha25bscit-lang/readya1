@@ -81,10 +81,24 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           IconButton(
             tooltip: 'Safety Alerts',
-            icon: Badge(
-              isLabelVisible: unreadAlerts > 0,
-              label: Text('$unreadAlerts'),
-              child: const Icon(Icons.notifications_outlined),
+            icon: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const Icon(Icons.notifications_outlined),
+                if (unreadAlerts > 0)
+                  Positioned(
+                    right: -2,
+                    top: -2,
+                    child: Container(
+                      width: 10,
+                      height: 10,
+                      decoration: const BoxDecoration(
+                        color: AppColors.accentOrange,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
             ),
             onPressed: () async {
               await Navigator.of(context).push(
@@ -100,9 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 960),
-          child: RefreshIndicator(
-            onRefresh: () async => setState(() {}),
-            child: ListView(
+          child: ListView(
               padding: const EdgeInsets.all(AppSpacing.md),
               children: [
                 // Readiness Level Dashboard Hero Card
@@ -343,7 +355,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ],
             ),
-          ),
         ),
       ),
     );
@@ -365,18 +376,20 @@ class _QuickActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ActionChip(
-      avatar: Icon(icon, size: 18, color: color),
+    return OutlinedButton.icon(
+      onPressed: onTap,
+      icon: Icon(icon, size: 18, color: color),
       label: Text(
         label,
-        style: TextStyle(
+        style: const TextStyle(
           color: AppColors.slateInk,
           fontWeight: FontWeight.w600,
         ),
       ),
-      backgroundColor: AppColors.crispWhite,
-      side: const BorderSide(color: AppColors.softBorder),
-      onPressed: onTap,
+      style: OutlinedButton.styleFrom(
+        backgroundColor: AppColors.crispWhite,
+        side: const BorderSide(color: AppColors.softBorder),
+      ),
     );
   }
 }
