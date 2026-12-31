@@ -229,3 +229,15 @@ readya1/
             ├── utils/                     # Validators & safeExecute
             └── widgets/                   # DisasterCategoryGrid, SearchFilterBar, Feedback
 ```
+
+## Security & Offline Readiness
+- **Password Hashing:** Per-account random salt via `Random.secure()` (no plaintext passwords stored).
+- **Transport Security:** `SecureApiClient` rejects any non-`https://` endpoint.
+- **Offline Guarantee:** Essential disaster packs, helplines, and local JSON storage function without network access.
+
+## Testing, Analysis & Verification
+```powershell
+cd Common-Template\Source-Code
+flutter analyze
+flutter test
+```
