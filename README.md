@@ -111,3 +111,7 @@ Below are the implemented features across the READYA application:
 
 ### Search & Filter Functionality
 - **Reusable Widget** (`lib/widgets/search_filter_bar.dart`): Combines a search input with horizontal filter chips, wired into `SavedAssessmentsScreen` to filter by disaster name and readiness tier.
+
+### Offline Access & Persistent Local Storage
+- **Offline Cache Service** (`lib/services/offline_cache_service.dart`): Bundles quick-reference steps and essential items per disaster type.
+- **Local Database Service** (`lib/services/local_database_service.dart`): JSON-backed persistent key-value store initialized in `main.dart` before `runApp`.
