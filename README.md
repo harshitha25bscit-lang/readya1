@@ -17,3 +17,11 @@
 10. [Security & Offline Readiness](#security--offline-readiness)
 11. [Testing, Analysis & APK Build](#testing-analysis--apk-build)
 12. [Repository & Maintainer](#repository--maintainer)
+
+## 1. Application Name
+
+**READYA (Smart Disaster Preparedness & Readiness Assessment System)**
+
+- **Display / Launcher Name:** `READYA`
+- **Tagline:** *Ready. Set. Go.*
+- **Brand Palette:** Primary Blue (`#1565C0`), Crisp White (`#FFFFFF` / `#F8FAFC`), Accent Orange (`#F97316`)
