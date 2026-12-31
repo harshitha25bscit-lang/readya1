@@ -74,3 +74,6 @@ Reusable search input and filter chips for history and guidelines.
 
 ## Offline Access
 Bundled quick-reference steps and essential items available offline.
+
+## Local Storage
+JSON-backed `LocalDatabaseService` for persistent offline data.
