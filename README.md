@@ -80,3 +80,6 @@ JSON-backed `LocalDatabaseService` for persistent offline data.
 
 ## Input Validation
 Shared validators for required fields, emails, passwords, and phone numbers.
+
+### Error Handling
+Uses `safeExecute` to catch async errors gracefully.
