@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import '../utils/validators.dart';
+import '../widgets/feedback_helpers.dart';
 
 class EmergencyContact {
   const EmergencyContact({
@@ -64,9 +66,17 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen> {
   }
 
   void _addFamilyContact() {
+    final nameError = Validators.requiredField(
+      _nameController.text,
+      label: 'Contact name',
+    );
+    final phoneError = Validators.phone(_phoneController.text);
+    if (nameError != null || phoneError != null) {
+      AppFeedback.showError(context, nameError ?? phoneError!);
+      return;
+    }
     final name = _nameController.text.trim();
     final phone = _phoneController.text.trim();
-    if (name.isEmpty || phone.isEmpty) return;
     setState(() {
       _familyContacts.add(
         EmergencyContact(
@@ -79,6 +89,7 @@ class _EmergencyContactsScreenState extends State<EmergencyContactsScreen> {
       _nameController.clear();
       _phoneController.clear();
     });
+    AppFeedback.showSuccess(context, 'Added $name to emergency contacts.');
   }
 
   @override
