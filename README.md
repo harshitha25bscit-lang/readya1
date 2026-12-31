@@ -47,3 +47,6 @@ Weighted question bank tailored to each disaster category.
 
 ### Readiness Scoring
 Calculates percentage score and classifies High, Moderate, or Needs Attention.
+
+### Missing Safety Actions
+Automatically highlights unchecked items after assessment submission.
