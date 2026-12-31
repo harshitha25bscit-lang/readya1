@@ -105,3 +105,7 @@ Copy `app-release.apk` to `Common-Template/apk/readya-release.apk`.
 ## Prerequisites
 - Flutter SDK (for Android/iOS builds)
 - Node.js (for web preview)
+
+## Project Structure
+- `Common-Template/Source-Code/lib/models/`: Data models
+- `Common-Template/Source-Code/lib/screens/`: UI screens
