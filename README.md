@@ -130,3 +130,10 @@ Below are the implemented features across the READYA application:
 | **Community Volunteers & Coordinators** | Use standardized weighted assessments to identify preparedness gaps across multiple households or locations. |
 | **Small Offices & Shop Owners** | Audit fire exits, backup power, and first-aid readiness with saved history records for periodic reviews. |
 | **Caregivers & Elderly Support** | Benefit from a high-contrast Blue/White/Orange UI, large touch targets, offline guides, and one-glance helplines. |
+
+## 5. Technical Flow
+
+### Architecture Layers
+1. **Frontend (Mobile & Multi-Platform UI):** Flutter with Material 3 (`Common-Template/Source-Code/lib/`) adapts across Android, iOS, tablet, and desktop via `Responsive` and `AppShell`. A complementary React + Vite + TypeScript web workspace in `Common-Template/` powers the `localhost:8080` preview.
+2. **Backend Integration Layer:** `SecureApiClient` enforces HTTPS-only JSON communication with 15-second timeouts and Bearer token auth. `SyncService` pushes saved assessments to `/assessments/sync` and retrieves alerts from `/alerts`, gracefully falling back when offline.
+3. **Database & Offline Storage:** `LocalDatabaseService` persists app state to `readya_local_db.json` on device storage, while `OfflineCacheService` bundles static emergency packs and `AssessmentStorageService` manages active CRUD state.
