@@ -56,3 +56,6 @@ Sorts missing actions into High, Medium, and Standard priority.
 
 ## Assessment History
 Allows viewing, editing, and deleting saved assessments.
+
+## Preparedness Guides
+Structured Before, During, and After safety steps per disaster.
