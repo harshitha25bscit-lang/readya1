@@ -142,3 +142,6 @@ Run `flutter analyze` to verify zero lints or warnings.
 
 ## Repository
 https://github.com/harshitha25bscit-lang/readya1.git
+
+## License
+Maintained by harshitha25bscit-lang.
