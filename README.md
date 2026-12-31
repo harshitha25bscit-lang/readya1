@@ -241,3 +241,8 @@ cd Common-Template\Source-Code
 flutter analyze
 flutter test
 ```
+
+## Repository & Maintainer
+- **Repository:** https://github.com/harshitha25bscit-lang/readya1.git
+- **Default Branch:** `master`
+- **Maintainer:** `harshitha25bscit-lang`
