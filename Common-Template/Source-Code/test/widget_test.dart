@@ -2,21 +2,16 @@ import 'package:dogparksnear/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('DogParksNear shows splash then 5-tab navigation shell',
+  testWidgets('READYA shows splash screen then auth screen',
       (WidgetTester tester) async {
-    await tester.pumpWidget(const DogParksNearApp());
+    await tester.pumpWidget(const ReadyaApp());
 
-    expect(find.text('DogParksNear'), findsOneWidget);
-    expect(find.text('Find happy green spaces for your pup'), findsOneWidget);
+    expect(find.text('READYA'), findsOneWidget);
+    expect(find.text('Ready. Set. Go.'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
-    expect(find.text('Green Valley Dog Park'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Explore Map'), findsOneWidget);
-    expect(find.text('Favorites'), findsOneWidget);
-    expect(find.text('Reports'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
+    expect(find.text('Sign In to READYA'), findsOneWidget);
   });
 }
