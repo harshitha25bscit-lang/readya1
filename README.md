@@ -71,3 +71,6 @@ In-app safety alerts with severity levels and mark-as-read support.
 
 ## Search & Filter
 Reusable search input and filter chips for history and guidelines.
+
+## Offline Access
+Bundled quick-reference steps and essential items available offline.
