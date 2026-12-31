@@ -66,3 +66,6 @@ Below are the implemented features across the READYA application:
 ### Secure Authentication & Password Recovery
 - **Auth Service** (`lib/services/auth_service.dart`): Supports user registration, login, logout, and password reset using random per-account salts and hashed passwords.
 - **Auth Screen** (`lib/screens/auth_screen.dart`): Unified Login, Register, and Forgot Password form with password visibility toggle, shared `Validators`, and `AppFeedback` notifications.
+
+### User Profile & Preferences
+- **Profile Screen** (`lib/screens/profile_screen.dart`): Shows the signed-in user's name and email, an **Emergency Alerts** toggle, an **Offline Preparedness Mode** toggle wired to `OfflineCacheService`, app version info, and a **Sign Out** action.
