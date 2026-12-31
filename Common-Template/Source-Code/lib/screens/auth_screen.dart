@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
+import '../utils/validators.dart';
+import '../widgets/feedback_helpers.dart';
 import 'app_shell.dart';
 
 enum _AuthMode { login, register, recover }
@@ -56,11 +58,8 @@ class _AuthScreenState extends State<AuthScreen> {
     }
 
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(result.message)),
-    );
-
     if (result.success) {
+      AppFeedback.showSuccess(context, result.message);
       if (_mode == _AuthMode.recover) {
         setState(() => _mode = _AuthMode.login);
       } else {
@@ -68,6 +67,8 @@ class _AuthScreenState extends State<AuthScreen> {
           MaterialPageRoute<void>(builder: (_) => const AppShell()),
         );
       }
+    } else {
+      AppFeedback.showError(context, result.message);
     }
   }
 
@@ -129,9 +130,8 @@ class _AuthScreenState extends State<AuthScreen> {
                             prefixIcon: Icon(Icons.person_outline),
                             border: OutlineInputBorder(),
                           ),
-                          validator: (v) => (v == null || v.trim().isEmpty)
-                              ? 'Name is required'
-                              : null,
+                          validator: (v) =>
+                              Validators.requiredField(v, label: 'Full name'),
                         ),
                         const SizedBox(height: AppSpacing.md),
                       ],
@@ -143,7 +143,7 @@ class _AuthScreenState extends State<AuthScreen> {
                           prefixIcon: Icon(Icons.email_outlined),
                           border: OutlineInputBorder(),
                         ),
-                        validator: AuthService.validateEmail,
+                        validator: Validators.email,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       TextFormField(
@@ -166,7 +166,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             ),
                           ),
                         ),
-                        validator: AuthService.validatePassword,
+                        validator: Validators.password,
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       FilledButton(
