@@ -183,3 +183,20 @@ flowchart TD
 | Web Preview | React 18, TypeScript, Vite 6, Tailwind CSS, Recharts, Lucide Icons |
 | Persistence & Offline | `dart:io` JSON local DB + bundled offline preparedness packs |
 | Networking | `dart:io` `HttpClient` wrapped with HTTPS-only `SecureApiClient` |
+
+## Installation & Execution Instructions
+
+### Clone the Repository
+```bash
+git clone https://github.com/harshitha25bscit-lang/readya1.git
+cd readya1
+```
+
+### Run the Web Preview (`localhost:8080`)
+Double-click `start-preview-8080.bat` in the repository root, or run:
+```powershell
+cd Common-Template
+npm install
+npm run build
+npx vite preview --port 8080 --host
+```
