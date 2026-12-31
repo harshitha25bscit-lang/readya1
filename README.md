@@ -170,3 +170,5 @@ flowchart TD
    ```powershell
    Copy-Item build\app\outputs\flutter-apk\app-release.apk ..\apk\readya-release.apk
    ```
+
+> **Environment Note:** Flutter CLI is not pre-installed on this build machine, so the compiled `readya-release.apk` must be generated after installing Flutter SDK locally (or via CI/CD). Currently `android/app/build.gradle.kts` uses debug signing for `release` builds; configure a production keystore before publishing to the Play Store.
