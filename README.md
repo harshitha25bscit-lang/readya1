@@ -91,3 +91,7 @@ Below are the implemented features across the READYA application:
 
 ### Personalized Prioritized Checklist
 - **Checklist Screen** (`lib/screens/checklist_screen.dart`): Sorts missing safety actions by weight descending and labels each as **HIGH**, **MEDIUM**, or **STANDARD** priority with interactive completion checkboxes.
+
+### Save, Edit, Delete & Assessment History
+- **Storage Service** (`lib/services/assessment_storage_service.dart`): Full CRUD lifecycle (`save`, `update`, `delete`, `getAll`) for `SavedAssessment` entries.
+- **History Screen** (`lib/screens/saved_assessments_screen.dart`): Lists saved assessments with **Edit** (prefills `AssessmentScreen`), **Action Plan**, and **Delete** (with confirmation dialog) actions.
