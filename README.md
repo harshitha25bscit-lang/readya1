@@ -54,3 +54,7 @@ READYA helps individuals, households, and organizations measure how prepared the
 ## 3. Application Features
 
 Below are the implemented features across the READYA application:
+
+### Branding, Theme & Splash Screen
+- **Professional Material 3 Theme** (`lib/theme/app_theme.dart`): Primary Blue (`#1565C0`), Crisp White (`#FFFFFF` / `#F8FAFC`), and Accent Orange (`#F97316`) with semantic typography, spacing, and radii tokens.
+- **Splash Screen** (`lib/screens/splash_screen.dart`): Displays the READYA logo, tagline, and progress indicator, routing authenticated users to `AppShell` and signed-out users to `AuthScreen`.
