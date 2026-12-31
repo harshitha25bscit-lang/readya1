@@ -122,3 +122,6 @@ Modular single-purpose files with Dartdoc comments on core services.
 
 ## State Management
 Lightweight `StatefulWidget` and singleton service architecture.
+
+## Security
+Salted password hashing and strict HTTPS enforcement.
