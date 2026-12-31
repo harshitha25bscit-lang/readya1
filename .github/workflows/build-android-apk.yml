@@ -1,0 +1,69 @@
+name: Build READYA Android Release APK
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'Common-Template/Source-Code/**'
+      - '.github/workflows/build-android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build & Release APK
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Common-Template/Source-Code
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze project
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build Android release APK
+        run: flutter build apk --release
+
+      - name: Copy APK to repo output directory
+        run: |
+          mkdir -p ../apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../apk/readya-release.apk
+          ls -lh build/app/outputs/flutter-apk/app-release.apk ../apk/readya-release.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: readya-release-apk
+          path: Common-Template/Source-Code/build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-${{ github.run_number }}
+          name: READYA v1.0.0 (Build ${{ github.run_number }})
+          body: |
+            Automated Android release APK build for **READYA**.
+            Download `app-release.apk` below to install on Android devices.
+          files: |
+            Common-Template/Source-Code/build/app/outputs/flutter-apk/app-release.apk
