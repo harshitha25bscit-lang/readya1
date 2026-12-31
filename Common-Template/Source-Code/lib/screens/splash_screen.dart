@@ -37,47 +37,69 @@ class _SplashScreenState extends State<SplashScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: AppColors.warmCream,
+      backgroundColor: AppColors.primaryBlue,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.xl),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadii.lg),
-                child: Image.asset(
-                  'assets/images/splash_logo.png',
-                  width: 180,
-                  height: 180,
-                  fit: BoxFit.contain,
-                  errorBuilder: (_, _, _) => Container(
+              Container(
+                width: 120,
+                height: 120,
+                decoration: BoxDecoration(
+                  color: AppColors.crispWhite,
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x33000000),
+                      blurRadius: 20,
+                      offset: Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  child: Image.asset(
+                    'assets/images/splash_logo.png',
                     width: 120,
                     height: 120,
-                    decoration: BoxDecoration(
-                      color: AppColors.forestGreen,
-                      borderRadius: BorderRadius.circular(AppRadii.lg),
-                    ),
-                    child: const Icon(
-                      Icons.pets,
-                      color: AppColors.pureWhite,
-                      size: 64,
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, _, _) => const Center(
+                      child: Icon(
+                        Icons.bolt_rounded,
+                        color: AppColors.accentOrange,
+                        size: 64,
+                      ),
                     ),
                   ),
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
               Text(
-                'DogParksNear',
+                'READYA',
                 style: textTheme.headlineSmall?.copyWith(
-                  color: AppColors.forestGreen,
+                  color: AppColors.crispWhite,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 3,
                 ),
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'Find happy green spaces for your pup',
-                style: textTheme.bodySmall?.copyWith(
-                  color: AppColors.mutedMoss,
+                'Ready. Set. Go.',
+                style: textTheme.bodyMedium?.copyWith(
+                  color: AppColors.softBlue,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    AppColors.accentOrange,
+                  ),
                 ),
               ),
             ],
