@@ -89,3 +89,6 @@ Includes `LoadingOverlay` and `AppFeedback` success/error snackbars.
 
 ## Secure API Client
 Enforces HTTPS-only requests, 15s timeout, and Bearer token headers.
+
+## Sync Service
+Syncs local assessments and fetches alerts with offline fallback.
