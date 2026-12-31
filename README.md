@@ -77,3 +77,10 @@ Below are the implemented features across the READYA application:
 ### Structured Preparedness Assessment
 - **Assessment Bank** (`lib/models/preparedness_assessment.dart`): Weighted question banks tailored to each `DisasterType`.
 - **Assessment Screen** (`lib/screens/assessment_screen.dart`): Interactive Yes/Not Yet question cards with live completion progress bar, instant save/update support, and direct links to the Action Plan and Safety Guide.
+
+### Automatic Preparedness Score Calculation
+- Computes a weighted percentage score on submission.
+- Classifies results into three readiness tiers:
+  - **High Readiness** (`>= 80%`)
+  - **Moderate Readiness** (`50%-79%`)
+  - **Needs Attention** (`< 50%`)
