@@ -101,3 +101,7 @@ Run `flutter build apk --release` inside `Common-Template/Source-Code`.
 
 ### APK Output
 Copy `app-release.apk` to `Common-Template/apk/readya-release.apk`.
+
+## Prerequisites
+- Flutter SDK (for Android/iOS builds)
+- Node.js (for web preview)
