@@ -38,3 +38,6 @@ Minimum 8 characters, at least 1 uppercase letter, and 1 number.
 
 ## User Profile
 Displays signed-in user details, alert preferences, and Sign Out.
+
+## Disaster Categories
+Supports Flood, Earthquake, Fire, Cyclone, Medical, and Power Outage.
