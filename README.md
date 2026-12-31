@@ -109,3 +109,5 @@ Copy `app-release.apk` to `Common-Template/apk/readya-release.apk`.
 ## Project Structure
 - `Common-Template/Source-Code/lib/models/`: Data models
 - `Common-Template/Source-Code/lib/screens/`: UI screens
+
+- `Common-Template/Source-Code/lib/services/`: Auth, storage, sync, API
