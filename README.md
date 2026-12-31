@@ -40,3 +40,7 @@ The actual identifiers configured in this repository are:
 | **Web Preview Package** | `safora-safety-management` | `Common-Template/package.json` |
 
 > **Note:** The Flutter Android Gradle configuration retains `com.dogparksnear.app` as the active `applicationId` and Kotlin package namespace (`MainActivity.kt`) to preserve compatibility with the existing template. The launcher label displayed to users is `READYA`.
+
+## Project Overview & Objectives
+
+READYA helps individuals, households, and organizations measure how prepared they are for common disasters and turn gaps into concrete, prioritized action items—even when internet connectivity is unavailable.
