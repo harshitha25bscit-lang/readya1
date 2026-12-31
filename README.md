@@ -98,3 +98,6 @@ Double-click `start-preview-8080.bat` to launch the web preview.
 
 ## Android APK Build
 Run `flutter build apk --release` inside `Common-Template/Source-Code`.
+
+### APK Output
+Copy `app-release.apk` to `Common-Template/apk/readya-release.apk`.
