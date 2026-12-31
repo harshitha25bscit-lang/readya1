@@ -50,3 +50,7 @@ READYA helps individuals, households, and organizations measure how prepared the
 - **Actionable Insights:** Automatically score readiness and surface missing safety actions sorted by priority.
 - **Offline Resilience:** Keep critical emergency guides, checklists, and helplines accessible without a network.
 - **Responsive Cross-Platform UX:** Provide an intuitive Blue, White, and Orange Material 3 experience on phones, tablets, and desktops.
+
+## 3. Application Features
+
+Below are the implemented features across the READYA application:
