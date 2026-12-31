@@ -53,3 +53,6 @@ Automatically highlights unchecked items after assessment submission.
 
 ## Prioritized Checklist
 Sorts missing actions into High, Medium, and Standard priority.
+
+## Assessment History
+Allows viewing, editing, and deleting saved assessments.
