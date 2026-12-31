@@ -68,3 +68,6 @@ Includes official helplines (112, 101, 108, 1078) and personal contacts.
 
 ## Notification System
 In-app safety alerts with severity levels and mark-as-read support.
+
+## Search & Filter
+Reusable search input and filter chips for history and guidelines.
