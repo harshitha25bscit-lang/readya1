@@ -50,3 +50,6 @@ Calculates percentage score and classifies High, Moderate, or Needs Attention.
 
 ### Missing Safety Actions
 Automatically highlights unchecked items after assessment submission.
+
+## Prioritized Checklist
+Sorts missing actions into High, Medium, and Standard priority.
