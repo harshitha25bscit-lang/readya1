@@ -73,3 +73,7 @@ Below are the implemented features across the READYA application:
 ### Disaster Category Selection
 - **Category Model** (`lib/models/disaster_category.dart`): Defines 6 disaster types — **Flood**, **Earthquake**, **Fire**, **Cyclone**, **Medical**, and **Power Outage**.
 - **Responsive Grid** (`lib/widgets/disaster_category_grid.dart`): Renders adaptive Blue/White/Orange selectable cards with clear icons and descriptions.
+
+### Structured Preparedness Assessment
+- **Assessment Bank** (`lib/models/preparedness_assessment.dart`): Weighted question banks tailored to each `DisasterType`.
+- **Assessment Screen** (`lib/screens/assessment_screen.dart`): Interactive Yes/Not Yet question cards with live completion progress bar, instant save/update support, and direct links to the Action Plan and Safety Guide.
