@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../services/auth_service.dart';
+import '../services/offline_cache_service.dart';
 import '../services/park_service.dart';
 import '../theme/app_theme.dart';
 import 'auth_screen.dart';
@@ -79,6 +80,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   value: _notificationsEnabled,
                   onChanged: (value) =>
                       setState(() => _notificationsEnabled = value),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: const Icon(Icons.offline_pin_outlined),
+                  title: const Text('Offline preparedness mode'),
+                  subtitle: const Text('Access safety guides without internet'),
+                  value: OfflineCacheService.instance.isOfflineReady,
+                  onChanged: (value) => setState(
+                    () => OfflineCacheService.instance.setOfflineMode(value),
+                  ),
                 ),
                 const Divider(height: 1),
                 const ListTile(
