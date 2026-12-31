@@ -131,3 +131,6 @@ High-contrast Blue/White/Orange palette and clear typography.
 
 ## Testing
 Run `flutter test` inside `Common-Template/Source-Code`.
+
+## Static Analysis
+Run `flutter analyze` to verify zero lints or warnings.
