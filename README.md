@@ -95,3 +95,6 @@ Syncs local assessments and fetches alerts with offline fallback.
 
 ## Local Preview (localhost:8080)
 Double-click `start-preview-8080.bat` to launch the web preview.
+
+## Android APK Build
+Run `flutter build apk --release` inside `Common-Template/Source-Code`.
