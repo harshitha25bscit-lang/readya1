@@ -207,3 +207,25 @@ cd Common-Template\Source-Code
 flutter pub get
 flutter run
 ```
+
+## Project Structure
+```text
+readya1/
+├── README.md                              # Project documentation (this file)
+├── start-preview-8080.bat                 # Double-click localhost:8080 launcher
+└── Common-Template/
+    ├── package.json                       # React/Vite web preview workspace
+    ├── apk/                               # Target folder for readya-release.apk
+    └── Source-Code/                       # Flutter Android/iOS/Desktop project
+        ├── pubspec.yaml
+        ├── android/app/build.gradle.kts   # applicationId: com.dogparksnear.app
+        └── lib/
+            ├── main.dart                  # App entry & LocalDatabaseService init
+            ├── models/                    # DisasterCategory, PreparednessAssessment
+            ├── screens/                   # Splash, Auth, Shell, Assessment, Checklist,
+            │                              # History, Guides, Contacts, Alerts, Profile
+            ├── services/                  # Auth, Storage, Offline, LocalDB, API, Sync
+            ├── theme/                     # AppTheme (Blue/White/Orange), Responsive
+            ├── utils/                     # Validators & safeExecute
+            └── widgets/                   # DisasterCategoryGrid, SearchFilterBar, Feedback
+```
