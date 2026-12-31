@@ -111,3 +111,6 @@ Copy `app-release.apk` to `Common-Template/apk/readya-release.apk`.
 - `Common-Template/Source-Code/lib/screens/`: UI screens
 
 - `Common-Template/Source-Code/lib/services/`: Auth, storage, sync, API
+
+- `Common-Template/Source-Code/lib/theme/`: Colors & responsive helpers
+- `Common-Template/Source-Code/lib/widgets/`: Reusable UI
