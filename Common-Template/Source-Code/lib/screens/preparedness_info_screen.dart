@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/disaster_category.dart';
+import '../services/offline_cache_service.dart';
 import '../theme/app_theme.dart';
 
 class PreparednessInfoScreen extends StatelessWidget {
@@ -112,6 +113,7 @@ class PreparednessInfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final guides = _guidesFor(category.type);
+    final offlinePack = OfflineCacheService.instance.getPack(category.type);
 
     return Scaffold(
       appBar: AppBar(
@@ -122,7 +124,48 @@ class PreparednessInfoScreen extends StatelessWidget {
           constraints: const BoxConstraints(maxWidth: 720),
           child: ListView(
             padding: const EdgeInsets.all(AppSpacing.md),
-            children: guides
+            children: [
+              if (OfflineCacheService.instance.isOfflineReady)
+                Card(
+                  color: AppColors.softBlue,
+                  margin: const EdgeInsets.only(bottom: AppSpacing.md),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.offline_pin,
+                              color: AppColors.primaryBlue,
+                              size: 18,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              'Offline Quick-Reference Pack',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.copyWith(color: AppColors.primaryBlue),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        ...offlinePack.essentialItems.map(
+                          (item) => Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              '• $item',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ...guides
                 .map(
                   (section) => Card(
                     margin: const EdgeInsets.only(bottom: AppSpacing.md),
