@@ -86,3 +86,6 @@ Uses `safeExecute` to catch async errors gracefully.
 
 ## UI Feedback
 Includes `LoadingOverlay` and `AppFeedback` success/error snackbars.
+
+## Secure API Client
+Enforces HTTPS-only requests, 15s timeout, and Bearer token headers.
