@@ -62,3 +62,6 @@ Structured Before, During, and After safety steps per disaster.
 
 ## Safety Guidelines
 Interactive DOs and DON'Ts filterable by disaster category.
+
+## Emergency Contacts
+Includes official helplines (112, 101, 108, 1078) and personal contacts.
