@@ -93,6 +93,56 @@ class _AssessmentScreenState extends State<AssessmentScreen> {
                     ),
                   ),
                 ),
+                if (_result!.missingActions.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Card(
+                    color: AppColors.crispWhite,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadii.md),
+                      side: const BorderSide(color: AppColors.accentOrange),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Missing Safety Actions',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(color: AppColors.accentOrange),
+                          ),
+                          const SizedBox(height: AppSpacing.xs),
+                          ..._result!.missingActions.map(
+                            (m) => Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Icon(
+                                    Icons.warning_amber_rounded,
+                                    size: 16,
+                                    color: AppColors.accentOrange,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      m.prompt,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.md),
               ],
               ...questions.map((q) {

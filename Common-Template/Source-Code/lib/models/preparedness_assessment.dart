@@ -18,12 +18,14 @@ class AssessmentResult {
     required this.scorePercent,
     required this.answeredYes,
     required this.totalQuestions,
+    required this.missingActions,
   });
 
   final DisasterCategory category;
   final int scorePercent;
   final int answeredYes;
   final int totalQuestions;
+  final List<AssessmentQuestion> missingActions;
 
   String get readinessLevel {
     if (scorePercent >= 80) return 'High Readiness';
@@ -134,12 +136,15 @@ abstract final class PreparednessAssessmentBank {
     var totalWeight = 0;
     var earnedWeight = 0;
     var yesCount = 0;
+    final missing = <AssessmentQuestion>[];
 
     for (final q in questions) {
       totalWeight += q.weight;
       if (answers[q.id] == true) {
         earnedWeight += q.weight;
         yesCount++;
+      } else {
+        missing.add(q);
       }
     }
 
@@ -150,6 +155,7 @@ abstract final class PreparednessAssessmentBank {
       scorePercent: percent,
       answeredYes: yesCount,
       totalQuestions: questions.length,
+      missingActions: missing,
     );
   }
 }
