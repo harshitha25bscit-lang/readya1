@@ -3,3 +3,17 @@
 > **Ready. Set. Go.** A cross-platform disaster preparedness, readiness assessment, and safety action-planning application built with Flutter (Material 3) and a Vite/React web preview.
 
 ---
+
+## Table of Contents
+1. [Application Name](#1-application-name)
+2. [Application ID](#2-application-id)
+3. [Project Overview & Objectives](#project-overview--objectives)
+4. [Application Features](#3-application-features)
+5. [End Users](#4-end-users)
+6. [Technical Flow](#5-technical-flow)
+7. [Technologies & Stack](#technologies--stack)
+8. [Installation & Execution Instructions](#installation--execution-instructions)
+9. [Project Structure](#project-structure)
+10. [Security & Offline Readiness](#security--offline-readiness)
+11. [Testing, Analysis & APK Build](#testing-analysis--apk-build)
+12. [Repository & Maintainer](#repository--maintainer)
