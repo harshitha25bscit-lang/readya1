@@ -120,3 +120,13 @@ Below are the implemented features across the READYA application:
 - **Validators & Error Handling** (`lib/utils/validators.dart`): Shared `requiredField`, `email`, `password`, `phone` validators plus `safeExecute` async wrapper.
 - **Feedback Helpers** (`lib/widgets/feedback_helpers.dart`): `LoadingOverlay`, `AppFeedback.showSuccess`, and `AppFeedback.showError`.
 - **Secure API Client & Sync** (`lib/services/api_client.dart`, `lib/services/sync_service.dart`): HTTPS-only `HttpClient` (15s timeout, Bearer token support) and offline-safe assessment/alert sync.
+
+## 4. End Users
+
+| User Group | How READYA Helps |
+| :--- | :--- |
+| **Households & Families** | Track 72-hour kits, complete home disaster checks, store family emergency contacts, and review Before/During/After steps. |
+| **Students & Hostel Residents** | Access quick-reference safety guidelines, fire/earthquake checklists, and emergency numbers from mobile or desktop. |
+| **Community Volunteers & Coordinators** | Use standardized weighted assessments to identify preparedness gaps across multiple households or locations. |
+| **Small Offices & Shop Owners** | Audit fire exits, backup power, and first-aid readiness with saved history records for periodic reviews. |
+| **Caregivers & Elderly Support** | Benefit from a high-contrast Blue/White/Orange UI, large touch targets, offline guides, and one-glance helplines. |
