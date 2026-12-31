@@ -62,3 +62,7 @@ Below are the implemented features across the READYA application:
 ### Responsive Layouts & Adaptive Navigation
 - **Breakpoints** (`lib/theme/responsive.dart`): Mobile `< 600px`, Tablet `600px-1024px`, Desktop `>= 1024px` with `ResponsiveBuilder` and adaptive `gridColumns`.
 - **Adaptive App Shell** (`lib/screens/app_shell.dart`): Switches automatically between a bottom `NavigationBar` on mobile and a collapsible/extended `NavigationRail` on tablet and desktop.
+
+### Secure Authentication & Password Recovery
+- **Auth Service** (`lib/services/auth_service.dart`): Supports user registration, login, logout, and password reset using random per-account salts and hashed passwords.
+- **Auth Screen** (`lib/screens/auth_screen.dart`): Unified Login, Register, and Forgot Password form with password visibility toggle, shared `Validators`, and `AppFeedback` notifications.
