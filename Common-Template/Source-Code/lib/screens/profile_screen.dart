@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/auth_service.dart';
 import '../services/park_service.dart';
 import '../theme/app_theme.dart';
+import 'auth_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
@@ -22,6 +24,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final savedCount = widget.parkService.getFavoriteParks().length;
+    final user = AuthService.instance.currentUser;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
@@ -36,18 +39,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   const CircleAvatar(
                     radius: 28,
-                    backgroundColor: AppColors.forestGreen,
-                    child: Icon(Icons.pets, color: AppColors.pureWhite, size: 28),
+                    backgroundColor: AppColors.primaryBlue,
+                    child: Icon(
+                      Icons.person,
+                      color: AppColors.crispWhite,
+                      size: 28,
+                    ),
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Dog Owner', style: textTheme.titleMedium),
+                        Text(
+                          user?.name ?? 'READYA Member',
+                          style: textTheme.titleMedium,
+                        ),
                         const SizedBox(height: 2),
                         Text(
-                          '$savedCount saved parks',
+                          user?.email ?? '$savedCount saved items',
                           style: textTheme.bodySmall,
                         ),
                       ],
@@ -64,8 +74,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 SwitchListTile(
                   secondary: const Icon(Icons.notifications_outlined),
-                  title: const Text('Park alerts'),
-                  subtitle: const Text('Updates on closures & maintenance'),
+                  title: const Text('Emergency alerts'),
+                  subtitle: const Text('Real-time readiness & safety updates'),
                   value: _notificationsEnabled,
                   onChanged: (value) =>
                       setState(() => _notificationsEnabled = value),
@@ -73,8 +83,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const Divider(height: 1),
                 const ListTile(
                   leading: Icon(Icons.info_outline),
-                  title: Text('About DogParksNear'),
+                  title: Text('About READYA'),
                   subtitle: Text('Version 1.0.0'),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(
+                    Icons.logout,
+                    color: AppColors.accentOrange,
+                  ),
+                  title: const Text(
+                    'Sign Out',
+                    style: TextStyle(
+                      color: AppColors.accentOrange,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  onTap: () {
+                    AuthService.instance.logout();
+                    Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const AuthScreen(),
+                      ),
+                      (_) => false,
+                    );
+                  },
                 ),
               ],
             ),
