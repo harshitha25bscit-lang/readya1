@@ -41,3 +41,6 @@ Displays signed-in user details, alert preferences, and Sign Out.
 
 ## Disaster Categories
 Supports Flood, Earthquake, Fire, Cyclone, Medical, and Power Outage.
+
+## Preparedness Assessment
+Weighted question bank tailored to each disaster category.
