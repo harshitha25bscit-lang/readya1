@@ -115,3 +115,8 @@ Below are the implemented features across the READYA application:
 ### Offline Access & Persistent Local Storage
 - **Offline Cache Service** (`lib/services/offline_cache_service.dart`): Bundles quick-reference steps and essential items per disaster type.
 - **Local Database Service** (`lib/services/local_database_service.dart`): JSON-backed persistent key-value store initialized in `main.dart` before `runApp`.
+
+### Validation, UI Feedback & Secure Backend Sync
+- **Validators & Error Handling** (`lib/utils/validators.dart`): Shared `requiredField`, `email`, `password`, `phone` validators plus `safeExecute` async wrapper.
+- **Feedback Helpers** (`lib/widgets/feedback_helpers.dart`): `LoadingOverlay`, `AppFeedback.showSuccess`, and `AppFeedback.showError`.
+- **Secure API Client & Sync** (`lib/services/api_client.dart`, `lib/services/sync_service.dart`): HTTPS-only `HttpClient` (15s timeout, Bearer token support) and offline-safe assessment/alert sync.
