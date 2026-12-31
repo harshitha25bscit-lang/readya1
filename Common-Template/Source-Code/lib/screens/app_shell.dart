@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../services/park_service.dart';
 import '../theme/responsive.dart';
-import 'explore_map_screen.dart';
-import 'favorites_screen.dart';
+import 'emergency_contacts_screen.dart';
 import 'home_screen.dart';
+import 'notifications_screen.dart';
 import 'profile_screen.dart';
-import 'reports_screen.dart';
+import 'safety_guidelines_screen.dart';
+import 'saved_assessments_screen.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
@@ -16,31 +16,19 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  final ParkService _parkService = ParkService();
   int _selectedIndex = 0;
-
-  void _onFavoritesChanged() {
-    setState(() {});
-  }
 
   @override
   Widget build(BuildContext context) {
     final screens = [
       HomeScreen(
-        parkService: _parkService,
-        onFavoritesChanged: _onFavoritesChanged,
-        onNavigateToSaved: () => setState(() => _selectedIndex = 2),
+        onNavigateToTab: (index) => setState(() => _selectedIndex = index),
       ),
-      ExploreMapScreen(
-        parkService: _parkService,
-        onFavoritesChanged: _onFavoritesChanged,
-      ),
-      FavoritesScreen(
-        parkService: _parkService,
-        onFavoritesChanged: _onFavoritesChanged,
-      ),
-      const ReportsScreen(),
-      ProfileScreen(parkService: _parkService),
+      const SafetyGuidelinesScreen(),
+      const SavedAssessmentsScreen(),
+      const NotificationsScreen(),
+      const EmergencyContactsScreen(),
+      const ProfileScreen(),
     ];
 
     final isMobile = Responsive.isMobile(context);
@@ -48,24 +36,29 @@ class _AppShellState extends State<AppShell> {
 
     const railDestinations = [
       NavigationRailDestination(
-        icon: Icon(Icons.home_outlined),
-        selectedIcon: Icon(Icons.home),
-        label: Text('Home'),
+        icon: Icon(Icons.dashboard_outlined),
+        selectedIcon: Icon(Icons.dashboard),
+        label: Text('Dashboard'),
       ),
       NavigationRailDestination(
-        icon: Icon(Icons.map_outlined),
-        selectedIcon: Icon(Icons.map),
-        label: Text('Explore Map'),
+        icon: Icon(Icons.menu_book_outlined),
+        selectedIcon: Icon(Icons.menu_book),
+        label: Text('Guides'),
       ),
       NavigationRailDestination(
-        icon: Icon(Icons.favorite_border),
-        selectedIcon: Icon(Icons.favorite),
-        label: Text('Favorites'),
+        icon: Icon(Icons.history_outlined),
+        selectedIcon: Icon(Icons.history),
+        label: Text('Saved'),
       ),
       NavigationRailDestination(
-        icon: Icon(Icons.report_outlined),
-        selectedIcon: Icon(Icons.report),
-        label: Text('Reports'),
+        icon: Icon(Icons.notifications_outlined),
+        selectedIcon: Icon(Icons.notifications),
+        label: Text('Alerts'),
+      ),
+      NavigationRailDestination(
+        icon: Icon(Icons.contact_phone_outlined),
+        selectedIcon: Icon(Icons.contact_phone),
+        label: Text('Contacts'),
       ),
       NavigationRailDestination(
         icon: Icon(Icons.person_outline),
@@ -100,34 +93,34 @@ class _AppShellState extends State<AppShell> {
             ),
       bottomNavigationBar: isMobile
           ? NavigationBar(
-              selectedIndex: _selectedIndex,
+              selectedIndex: _selectedIndex > 4 ? 4 : _selectedIndex,
               onDestinationSelected: (index) =>
                   setState(() => _selectedIndex = index),
               destinations: const [
                 NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home),
-                  label: 'Home',
+                  icon: Icon(Icons.dashboard_outlined),
+                  selectedIcon: Icon(Icons.dashboard),
+                  label: 'Dashboard',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.map_outlined),
-                  selectedIcon: Icon(Icons.map),
-                  label: 'Explore Map',
+                  icon: Icon(Icons.menu_book_outlined),
+                  selectedIcon: Icon(Icons.menu_book),
+                  label: 'Guides',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.favorite_border),
-                  selectedIcon: Icon(Icons.favorite),
-                  label: 'Favorites',
+                  icon: Icon(Icons.history_outlined),
+                  selectedIcon: Icon(Icons.history),
+                  label: 'Saved',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.report_outlined),
-                  selectedIcon: Icon(Icons.report),
-                  label: 'Reports',
+                  icon: Icon(Icons.notifications_outlined),
+                  selectedIcon: Icon(Icons.notifications),
+                  label: 'Alerts',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.person_outline),
-                  selectedIcon: Icon(Icons.person),
-                  label: 'Profile',
+                  icon: Icon(Icons.contact_phone_outlined),
+                  selectedIcon: Icon(Icons.contact_phone),
+                  label: 'Contacts',
                 ),
               ],
             )

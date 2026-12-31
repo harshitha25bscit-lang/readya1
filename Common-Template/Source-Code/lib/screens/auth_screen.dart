@@ -196,6 +196,24 @@ class _AuthScreenState extends State<AuthScreen> {
                               setState(() => _mode = _AuthMode.login),
                           child: const Text('Back to Sign In'),
                         ),
+                      const Divider(height: AppSpacing.md),
+                      TextButton.icon(
+                        onPressed: () {
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const AppShell(),
+                            ),
+                          );
+                        },
+                        icon: const Icon(
+                          Icons.shield_outlined,
+                          color: AppColors.accentOrange,
+                        ),
+                        label: const Text(
+                          'Continue as Guest',
+                          style: TextStyle(color: AppColors.accentOrange),
+                        ),
+                      ),
                     ],
                   ),
                 ),

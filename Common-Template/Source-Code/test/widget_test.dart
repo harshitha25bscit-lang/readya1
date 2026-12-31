@@ -1,5 +1,5 @@
-import 'package:dogparksnear/main.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:readya/main.dart';
 
 void main() {
   testWidgets('READYA shows splash screen then auth screen',
