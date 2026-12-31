@@ -26,3 +26,9 @@ Uses `NavigationBar` on mobile and `NavigationRail` on tablet/desktop.
 
 ## Splash Screen
 Displays the READYA logo, tagline, and routes based on auth state.
+
+## Authentication
+- Secure registration
+- Email/password login
+- Password recovery
+- Sign out
