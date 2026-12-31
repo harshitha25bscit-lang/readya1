@@ -38,3 +38,5 @@ The actual identifiers configured in this repository are:
 | **Flutter Package Name** | `dogparksnear` | `Common-Template/Source-Code/pubspec.yaml` |
 | **App Version** | `1.0.0+1` | `Common-Template/Source-Code/pubspec.yaml` |
 | **Web Preview Package** | `safora-safety-management` | `Common-Template/package.json` |
+
+> **Note:** The Flutter Android Gradle configuration retains `com.dogparksnear.app` as the active `applicationId` and Kotlin package namespace (`MainActivity.kt`) to preserve compatibility with the existing template. The launcher label displayed to users is `READYA`.
