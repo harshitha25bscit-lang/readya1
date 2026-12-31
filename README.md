@@ -108,3 +108,6 @@ Below are the implemented features across the READYA application:
 ### Notification & Alert System
 - **Notification Service** (`lib/services/notification_service.dart`): Tracks in-app alerts with `info`, `warning`, and `critical` severity, unread count, mark-as-read, and dismissal.
 - **Alerts Screen** (`lib/screens/notifications_screen.dart`): Color-coded alert feed with **Mark all read** support.
+
+### Search & Filter Functionality
+- **Reusable Widget** (`lib/widgets/search_filter_bar.dart`): Combines a search input with horizontal filter chips, wired into `SavedAssessmentsScreen` to filter by disaster name and readiness tier.
