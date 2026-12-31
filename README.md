@@ -137,3 +137,24 @@ Below are the implemented features across the READYA application:
 1. **Frontend (Mobile & Multi-Platform UI):** Flutter with Material 3 (`Common-Template/Source-Code/lib/`) adapts across Android, iOS, tablet, and desktop via `Responsive` and `AppShell`. A complementary React + Vite + TypeScript web workspace in `Common-Template/` powers the `localhost:8080` preview.
 2. **Backend Integration Layer:** `SecureApiClient` enforces HTTPS-only JSON communication with 15-second timeouts and Bearer token auth. `SyncService` pushes saved assessments to `/assessments/sync` and retrieves alerts from `/alerts`, gracefully falling back when offline.
 3. **Database & Offline Storage:** `LocalDatabaseService` persists app state to `readya_local_db.json` on device storage, while `OfflineCacheService` bundles static emergency packs and `AssessmentStorageService` manages active CRUD state.
+
+### Application Workflow
+
+```mermaid
+flowchart TD
+    A["Launch App (main.dart)"] --> B["Init LocalDatabaseService"]
+    B --> C["SplashScreen (READYA Branding)"]
+    C --> D{"AuthService.isLoggedIn?"}
+    D -- No --> E["AuthScreen (Login / Register / Recover)"]
+    E --> F["AppShell (Bottom Bar / NavigationRail)"]
+    D -- Yes --> F
+    F --> G["Select Disaster Category"]
+    G --> H["AssessmentScreen (Weighted Questions)"]
+    H --> I["Auto Score & Missing Actions"]
+    I --> J["Save / Edit in AssessmentStorageService"]
+    I --> K["ChecklistScreen (Prioritized Action Plan)"]
+    I --> L["PreparednessInfoScreen (Offline Pack & Guides)"]
+    J --> M["SavedAssessmentsScreen (Search & Filter)"]
+    J --> N["SyncService -> SecureApiClient (HTTPS)"]
+    N -. Offline Fallback .-> O["LocalDatabaseService (readya_local_db.json)"]
+```
