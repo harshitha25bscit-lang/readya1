@@ -98,3 +98,6 @@ Below are the implemented features across the READYA application:
 
 ### Emergency Preparedness Information
 - **Info Screen** (`lib/screens/preparedness_info_screen.dart`): Structured **Before**, **During**, and **After** guidance per disaster category, plus an **Offline Quick-Reference Pack** card when offline mode is enabled.
+
+### Disaster-Specific Safety Guidelines (DOs & DON'Ts)
+- **Guidelines Screen** (`lib/screens/safety_guidelines_screen.dart`): Filterable chip bar for switching between disaster categories and viewing clear **DOs** and **DON'Ts** lists.
