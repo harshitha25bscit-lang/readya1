@@ -59,3 +59,6 @@ Allows viewing, editing, and deleting saved assessments.
 
 ## Preparedness Guides
 Structured Before, During, and After safety steps per disaster.
+
+## Safety Guidelines
+Interactive DOs and DON'Ts filterable by disaster category.
