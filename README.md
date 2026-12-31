@@ -92,3 +92,6 @@ Enforces HTTPS-only requests, 15s timeout, and Bearer token headers.
 
 ## Sync Service
 Syncs local assessments and fetches alerts with offline fallback.
+
+## Local Preview (localhost:8080)
+Double-click `start-preview-8080.bat` to launch the web preview.
